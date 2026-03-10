@@ -1,0 +1,539 @@
+@import url("https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;700;800;900&family=Sora:wght@400;600;700;800&display=swap");
+
+:root {
+  --bg: #e8e8e1;
+  --ink: #101010;
+  --muted: #8e8a85;
+  --accent: #ff7a1a;
+  --base-1: #3d2fa9;
+  --base-2: #ff7722;
+  --base-3: #ff3d33;
+  --base-4: #785f47;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Sora", sans-serif;
+}
+
+img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+section {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+}
+
+.hero-intro {
+  min-height: 100svh;
+  padding: 1.3rem 1.7rem 1rem;
+  background: var(--bg);
+}
+
+.hero-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.hero-logo {
+  width: 82px;
+  height: 82px;
+  border: 4px solid var(--accent);
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  text-decoration: none;
+}
+
+.hero-logo-inner {
+  width: 62px;
+  height: 62px;
+  border-radius: 999px;
+  background: #3537b6;
+  border: 2px solid #ece7ff;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.45rem;
+  font-weight: 800;
+  font-family: "League Spartan", sans-serif;
+  text-transform: lowercase;
+}
+
+.hero-call-btn {
+  border: 0;
+  border-radius: 16px;
+  background: #101010;
+  color: #fff;
+  padding: 0.95rem 1.3rem;
+  font-size: 0.95rem;
+  font-family: "Sora", sans-serif;
+  font-weight: 700;
+}
+
+.hero-center {
+  margin-top: 0.6rem;
+  text-align: center;
+}
+
+.hero-center h1 {
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(3rem, 11vw, 9rem);
+  line-height: 0.83;
+  letter-spacing: -0.04em;
+  font-weight: 900;
+}
+
+.hero-c-badge {
+  display: inline-grid;
+  place-items: center;
+  width: 0.8em;
+  height: 0.8em;
+  border: 0.08em solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 0.8em;
+  transform: translateY(-0.06em);
+}
+
+.hero-left-rail {
+  position: absolute;
+  left: 1.8rem;
+  top: 36%;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.rail-btn {
+  width: 58px;
+  height: 58px;
+  border: 0;
+  border-radius: 14px;
+  background: #dfddd7;
+  color: #8b837d;
+  font-size: 1.5rem;
+  display: grid;
+  place-items: center;
+}
+
+.rail-btn.is-active {
+  color: #111;
+}
+
+.hero-right-rail {
+  position: absolute;
+  right: 2.25rem;
+  top: 37.5%;
+  width: 1px;
+  height: 250px;
+  background: #d1cdc7;
+}
+
+.hero-dot {
+  position: absolute;
+  left: -7px;
+  top: -9px;
+  width: 15px;
+  height: 15px;
+  border: 2px solid #d4cec7;
+  background: var(--bg);
+  border-radius: 999px;
+}
+
+.page-progress {
+  position: fixed;
+  right: 2.25rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 1px;
+  height: 320px;
+  background: #8f8b86;
+  z-index: 60;
+}
+
+.page-progress-dot {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 16px;
+  height: 16px;
+  border: 2px solid #6f6b67;
+  background: #f0efe9;
+  box-shadow: 0 0 0 2px rgba(111, 107, 103, 0.18);
+  border-radius: 999px;
+  transform: translateX(-50%);
+  will-change: transform;
+}
+
+/* Infinite logo slider in the hero center */
+.marquee {
+  display: flex;
+  align-items: center;
+  width: min(860px, 68vw);
+  margin: 12.2rem auto 0;
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 14%, #000 86%, transparent);
+}
+
+.marquee-item {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 3.2rem;
+  flex: 0 0 100%;
+  min-width: 100%;
+  animation: marquee-slide 34s linear infinite;
+}
+
+.marquee-list {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 2.2rem;
+}
+
+.w-dyn-item {
+  flex: 0 0 auto;
+}
+
+.marquee-logo {
+  width: auto;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0.55;
+  filter: grayscale(1);
+}
+
+@keyframes marquee-slide {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+.hero-bottom-copy {
+  margin-top: 12.5rem;
+  text-align: center;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.hero-bottom-copy p {
+  font-size: clamp(1.6rem, 3vw, 3.1rem);
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.hero-intro-btn {
+  margin-top: 1.8rem;
+  border: 0;
+  background: transparent;
+  font-family: "League Spartan", sans-serif;
+  font-size: 1.75rem;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.hero-intro-btn span {
+  color: var(--accent);
+  font-size: 1.1em;
+}
+
+.hero-corner {
+  position: absolute;
+  bottom: 1rem;
+  color: #4e4a46;
+}
+
+.hero-left-corner {
+  left: 1.8rem;
+  line-height: 0.9;
+}
+
+.hero-left-corner strong {
+  font-family: "League Spartan", sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  display: block;
+}
+
+.hero-left-corner small {
+  margin-left: 1.9rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  color: #7f7973;
+}
+
+.hero-right-corner {
+  right: 1.8rem;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #7f7973;
+}
+
+.sticky-cards {
+  height: 100svh;
+  background-color: #e3e3db;
+  perspective: 850px;
+}
+
+.sticky-cards .card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 65%;
+  height: 60%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1rem;
+  padding: 2.5rem;
+  border-radius: 1rem;
+  color: #fff;
+  transform-origin: center bottom;
+  will-change: transform;
+}
+
+.card .col:nth-child(2) {
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+.card#card-1 {
+  background-color: var(--base-1);
+  z-index: 5;
+}
+
+.card#card-2 {
+  background-color: var(--base-2);
+  z-index: 4;
+}
+
+.card#card-3 {
+  background-color: var(--base-3);
+  z-index: 3;
+}
+
+.card#card-4 {
+  background-color: var(--base-4);
+  z-index: 2;
+}
+
+.card .col {
+  flex: 1;
+  height: 100%;
+}
+
+.card .col:nth-child(1) {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 0.5rem;
+}
+
+.card p {
+  font-size: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.card h2 {
+  font-family: "League Spartan", sans-serif;
+  text-transform: uppercase;
+  font-size: 3rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.outro {
+  height: 100svh;
+  display: grid;
+  place-items: center;
+}
+
+.outro h2 {
+  font-family: "League Spartan", sans-serif;
+  font-size: clamp(2.2rem, 6vw, 4.5rem);
+}
+
+@media (max-width: 1000px) {
+  .hero-intro {
+    padding: 1rem;
+  }
+
+  .hero-logo {
+    width: 64px;
+    height: 64px;
+  }
+
+  .hero-logo-inner {
+    width: 48px;
+    height: 48px;
+    font-size: 1.1rem;
+  }
+
+  .hero-call-btn {
+    font-size: 0.74rem;
+    padding: 0.7rem 0.95rem;
+  }
+
+  .hero-left-rail,
+  .hero-corner {
+    display: none;
+  }
+
+  .page-progress {
+    right: 1rem;
+    height: 240px;
+  }
+
+  .page-progress-dot {
+    width: 13px;
+    height: 13px;
+  }
+
+  .marquee {
+    width: 100%;
+    margin-top: 4rem;
+  }
+
+  .marquee-item {
+    gap: 2rem;
+    animation-duration: 26s;
+  }
+
+  .marquee-list {
+    gap: 2rem;
+  }
+
+  .marquee-logo {
+    height: 24px;
+  }
+
+  .hero-center {
+    margin-top: 1.2rem;
+    text-align: left;
+  }
+
+  .hero-center h1 {
+    font-size: clamp(2.7rem, 16vw, 4.5rem);
+    line-height: 0.88;
+  }
+
+  .hero-bottom-copy {
+    margin-top: 4.5rem;
+    text-align: left;
+  }
+
+  .hero-bottom-copy p {
+    font-size: clamp(1.25rem, 6vw, 2rem);
+    line-height: 1.26;
+  }
+
+  .hero-intro-btn {
+    font-size: 1.2rem;
+  }
+
+  .sticky-cards .card {
+    width: calc(100% - 4rem);
+    height: 75%;
+    flex-direction: column;
+  }
+
+  .card .col {
+    width: 100%;
+  }
+
+  .card h2 {
+    font-size: 2.2rem;
+  }
+}
+
+.u-section {
+  text-align: center;
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.video.u-section {
+  min-height: 240svh;
+  background: var(--bg);
+  overflow: visible;
+}
+
+.container {
+  display: flex;
+  flex-flow: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25em;
+  padding-right: 1.25em;
+}
+
+.video .container {
+  position: sticky;
+  top: 0;
+  min-height: 100svh;
+  overflow: visible;
+}
+
+.c-video {
+  width: min(76vw, 1020px);
+  max-width: 100%;
+  position: relative;
+  aspect-ratio: 16 / 9;
+  transform-origin: 50% 50%;
+  will-change: transform, width, height;
+}
+
+.video_wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 18px;
+  background-color: #0f0f0f;
+  overflow: hidden;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.18);
+  will-change: border-radius;
+}
+
+.video_plyr {
+  position: relative;
+  height: 100%;
+  width: 100%;
+}
+
+.video_wrapper .video_plyr iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1.01);
+  height: 100%;
+  width: 100%;
+  min-width: 100%;
+  border: 0;
+  pointer-events: none;
+  aspect-ratio: 16 / 9;
+  will-change: transform;
+}
